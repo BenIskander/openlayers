@@ -25,7 +25,10 @@ export function interpolatePoint(
 ) {
   let o, t;
   const n = (end - offset) / stride;
-  if (n === 1) {
+  if (n > 0 && fraction === 1) {
+    // The last vertices can share a 2D position but have different Z or M.
+    o = end - stride;
+  } else if (n === 1) {
     o = offset;
   } else if (n === 2) {
     o = offset;

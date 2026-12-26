@@ -59,6 +59,17 @@ describe('ol/geom/flat/interpolate.js', function () {
       assert.deepEqual(point, [3, 4]);
     });
 
+    it('keeps the last measure when the final position repeats', function () {
+      const flatCoordinates = [0, 0, 0, 3, 4, 5, 3, 4, 8];
+      const point = interpolatePoint(flatCoordinates, 0, 9, 3, 1, undefined, 3);
+      assert.deepEqual(point, [3, 4, 8]);
+    });
+
+    it('returns the exact endpoint of a single segment', function () {
+      const point = interpolatePoint([10, 0, 0.1, 1], 0, 4, 2, 1);
+      assert.deepEqual(point, [0.1, 1]);
+    });
+
     it('returns the expected value when using opt_dest', function () {
       const flatCoordinates = [0, 1, 2, 3, 6, 7];
       const point = interpolatePoint(flatCoordinates, 0, 6, 2, 0.5, [0, 0]);
